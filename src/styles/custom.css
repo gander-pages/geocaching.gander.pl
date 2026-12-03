@@ -5,3 +5,15 @@
   :root[lang][data-has-sidebar] { --sl-content-inline-start: 11.25rem; }
   :root[data-has-sidebar] .sidebar-pane { width: 11.25rem; }
 }
+
+/* The geocaching nick in the home page tagline. */
+.hero .nick { color: var(--sl-color-text-accent); font-weight: 700; white-space: nowrap; }
+
+/* The Troll cache name on the home pages. Both gradient ends keep white text readable. */
+.troll {
+  background: linear-gradient(90deg, #1d4ed8, #7c3aed);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em;
+}
