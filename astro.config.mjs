@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     starlight({
-      title: 'Gander Geocaching',
+      title: 'Geocaching',
       description: 'Geocaching statistics and adventures of gander.pl.',
       logo: { src: './src/assets/gander-duck.png', alt: 'Gander duck' },
       favicon: '/favicon.ico',
