@@ -9,3 +9,8 @@ dist/
 /data/raw/
 *.gpx
 *.zip
+
+# Original photos dropped into the repository root still carry EXIF metadata
+/*.[jJ][pP][gG]
+/*.[jJ][pP][eE][gG]
+/*.[hH][eE][iI][cC]

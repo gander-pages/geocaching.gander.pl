@@ -16,6 +16,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/gander' }],
       sidebar: [
         { label: 'Statistics', translations: { pl: 'Statystyki' }, link: '/stats' },
+        { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
       ],
       plugins: [starlightThemeGalaxy()],
       defaultLocale: 'root',
