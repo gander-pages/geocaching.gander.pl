@@ -1,0 +1,19 @@
+/* Menu 40% narrower than Starlight's 18.75rem. --sl-sidebar-width is left alone because the
+   table of contents uses it too. On small screens the menu stays full width. */
+@media (min-width: 50rem) {
+  /* [lang] only raises specificity above the Starlight rule that sets the same variable. */
+  :root[lang][data-has-sidebar] { --sl-content-inline-start: 11.25rem; }
+  :root[data-has-sidebar] .sidebar-pane { width: 11.25rem; }
+}
+
+/* The geocaching nick in the home page tagline. */
+.hero .nick { color: var(--sl-color-text-accent); font-weight: 700; white-space: nowrap; }
+
+/* The Troll cache name on the home pages. Both gradient ends keep white text readable. */
+.troll {
+  background: linear-gradient(90deg, #1d4ed8, #7c3aed);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em;
+}
