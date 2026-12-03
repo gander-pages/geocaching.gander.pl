@@ -1,10 +1,21 @@
 ---
 title: Gander Geocaching
-description: Strona tymczasowa.
+description: Statystyki i przygody geocachingowe gander.pl.
 template: splash
 hero:
-  tagline: W budowie.
+  tagline: Moje przygody z geocachingiem. Gram jako gander.pl.
+  image:
+    file: ../../../assets/gander-duck.png
+    alt: Kaczka Gandera
   actions:
+    - text: Statystyki
+      link: /pl/stats
+      icon: right-arrow
     - text: gander.pl
-      link: https://gander.pl
+      link: https://gander.pl/pl
+      variant: minimal
 ---
+
+import FindStats from '../../../components/FindStats.astro';
+
+<FindStats view="summary" />

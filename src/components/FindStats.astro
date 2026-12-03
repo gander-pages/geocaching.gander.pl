@@ -1,0 +1,159 @@
+---
+import stats from '../data/finds.json';
+
+interface Props {
+  view: 'summary' | 'months' | 'dt' | 'places' | 'streaks' | 'milestones';
+}
+
+const { view } = Astro.props;
+const lang = Astro.locals.starlightRoute.lang.startsWith('pl') ? 'pl' : 'en';
+
+const t = {
+  en: {
+    finds: 'Finds', days: 'Days with a find', countries: 'Countries', streak: 'Longest streak (days)',
+    year: 'Year', total: 'Total', dt: 'D \\ T', country: 'Country / region', number: 'Find no.', date: 'Date',
+    from: 'From', to: 'To', first: 'First find', last: 'Latest find in the data',
+  },
+  pl: {
+    finds: 'Znaleziska', days: 'Dni ze znaleziskiem', countries: 'Kraje', streak: 'Najdłuższa seria (dni)',
+    year: 'Rok', total: 'Razem', dt: 'D \\ T', country: 'Kraj / region', number: 'Znalezisko nr', date: 'Data',
+    from: 'Od', to: 'Do', first: 'Pierwsze znalezisko', last: 'Ostatnie znalezisko w danych',
+  },
+}[lang];
+
+const number = new Intl.NumberFormat(lang);
+const date = (iso: string) =>
+  new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+const months = Array.from({ length: 12 }, (_, i) =>
+  new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' }).format(Date.UTC(2000, i, 1)),
+);
+
+// Country names come from the export in English; unknown ones are shown as they are.
+const codes: Record<string, string> = {
+  Bulgaria: 'BG', Croatia: 'HR', Czechia: 'CZ', Greece: 'GR', Poland: 'PL', Spain: 'ES', 'United States': 'US',
+};
+const regionNames = new Intl.DisplayNames(lang, { type: 'region' });
+const countryName = (name: string) => (codes[name] ? regionNames.of(codes[name]) : name);
+
+// Cell shading, capped so that the text stays readable in both themes.
+const heat = (value: number, max: number) =>
+  value ? `background: color-mix(in srgb, var(--sl-color-accent) ${Math.round(10 + (45 * value) / max)}%, transparent)` : '';
+
+// Every year between the first and the latest find, so that years without finds stay visible.
+const byYear = stats.byYear as Record<string, number[]>;
+const firstYear = Number(stats.first.slice(0, 4));
+const years = Array.from({ length: Number(stats.last.slice(0, 4)) - firstYear + 1 }, (_, i) => {
+  const year = String(firstYear + i);
+  return [year, byYear[year] ?? Array<number>(12).fill(0)] as const;
+});
+const monthMax = Math.max(...years.flatMap(([, values]) => values));
+const ratings = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+const dt = stats.dt as Record<string, number>;
+const dtMax = Math.max(...Object.values(dt));
+---
+
+{view === 'summary' && (
+  <dl class="figures not-content">
+    {[
+      [t.finds, stats.finds],
+      [t.days, stats.findingDays],
+      [t.countries, stats.countries.length],
+      [t.streak, stats.longestStreak.days],
+    ].map(([label, value]) => (
+      <div><dt>{label}</dt><dd>{number.format(value as number)}</dd></div>
+    ))}
+  </dl>
+)}
+
+{view === 'months' && (
+  <table class="months">
+    <thead>
+      <tr><th scope="col">{t.year}</th><th scope="col">{t.total}</th>{months.map((m) => <th scope="col">{m}</th>)}</tr>
+    </thead>
+    <tbody>
+      {years.map(([year, values]) => (
+        <tr>
+          <th scope="row">{year}</th>
+          <td><strong>{number.format(values.reduce((a, b) => a + b, 0))}</strong></td>
+          {values.map((v) => <td style={heat(v, monthMax)}>{v || ''}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+
+{view === 'dt' && (
+  <table>
+    <thead>
+      <tr><th scope="col">{t.dt}</th>{ratings.map((r) => <th scope="col">{number.format(r)}</th>)}</tr>
+    </thead>
+    <tbody>
+      {ratings.map((d) => (
+        <tr>
+          <th scope="row">{number.format(d)}</th>
+          {ratings.map((r) => <td style={heat(dt[`${d}/${r}`] ?? 0, dtMax)}>{dt[`${d}/${r}`] ?? ''}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+
+{view === 'places' && (
+  <table>
+    <thead><tr><th scope="col">{t.country}</th><th scope="col">{t.finds}</th></tr></thead>
+    <tbody>
+      {stats.countries.map((country) => (
+        <>
+          <tr><th scope="row">{countryName(country.name)}</th><td><strong>{number.format(country.count)}</strong></td></tr>
+          {country.regions.map((region: { name: string; count: number }) => (
+            <tr><td class="region">{region.name}</td><td>{number.format(region.count)}</td></tr>
+          ))}
+        </>
+      ))}
+    </tbody>
+  </table>
+)}
+
+{view === 'streaks' && (
+  <table>
+    <tbody>
+      <tr><th scope="row">{t.streak}</th><td>{number.format(stats.longestStreak.days)}</td></tr>
+      <tr><th scope="row">{t.from}</th><td>{date(stats.longestStreak.from)}</td></tr>
+      <tr><th scope="row">{t.to}</th><td>{date(stats.longestStreak.to)}</td></tr>
+      <tr><th scope="row">{t.days}</th><td>{number.format(stats.findingDays)}</td></tr>
+      <tr><th scope="row">{t.first}</th><td>{date(stats.first)}</td></tr>
+      <tr><th scope="row">{t.last}</th><td>{date(stats.last)}</td></tr>
+    </tbody>
+  </table>
+)}
+
+{view === 'milestones' && (
+  <table>
+    <thead><tr><th scope="col">{t.number}</th><th scope="col">{t.date}</th></tr></thead>
+    <tbody>
+      {stats.milestones.map((m) => <tr><th scope="row">{number.format(m.n)}</th><td>{date(m.date)}</td></tr>)}
+    </tbody>
+  </table>
+)}
+
+<style>
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+  .figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+  .figures dt { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .figures dd { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-3xl); font-weight: 700; }
+  td { text-align: end; font-variant-numeric: tabular-nums; }
+  .months { font-size: var(--sl-text-xs); }
+  .months :is(th, td) { padding-inline: 0.4rem; }
+  td.region { text-align: start; padding-inline-start: 2rem; }
+</style>
