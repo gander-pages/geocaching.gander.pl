@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     starlight({
-      title: 'Gander Geocaching',
+      title: 'Geocaching',
       description: 'Geocaching statistics and adventures of gander.pl.',
       logo: { src: './src/assets/gander-duck.png', alt: 'Gander duck' },
       favicon: '/favicon.ico',
@@ -18,6 +18,7 @@ export default defineConfig({
         { label: 'Statistics', translations: { pl: 'Statystyki' }, link: '/stats' },
         { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
       ],
+      routeMiddleware: './src/routeData.ts',
       plugins: [starlightThemeGalaxy()],
       defaultLocale: 'root',
       locales: {
