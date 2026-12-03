@@ -1,0 +1,56 @@
+# geocaching.gander.pl
+
+My geocaching site, built with [Astro Starlight](https://starlight.astro.build/) and
+[starlight-theme-galaxy](https://frostybee.github.io/starlight-theme-galaxy/), served as static assets
+by Cloudflare Workers. English at `/`, Polish at `/pl`.
+
+## Run and build
+
+Needs Node 24 (see `.nvmrc`).
+
+```sh
+npm ci
+npm run dev        # development server
+npm test           # data conversion tests
+npm run build      # static site in dist/
+npx wrangler dev   # serve the build the way Cloudflare does
+```
+
+## Refresh data
+
+1. On geocaching.com open Pocket Queries, queue **My Finds** and download the zip (Premium only).
+2. Unzip it into `data/raw/` (ignored by git).
+3. Run `npm run data:finds -- data/raw/<file>.gpx`.
+4. Commit `src/data/finds.json`.
+
+**This repository is public.** Never commit the export: it holds your e-mail address, log texts, hints and
+coordinates. The script keeps only counts and dates.
+
+## Deploy
+
+Cloudflare Workers Builds is connected to this repository:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command (`main`) | `npx wrangler deploy` |
+| Preview command (other branches) | `npx wrangler preview` |
+
+A push to `main` deploys to <https://geocaching.gander.pl>; other branches get a Preview.
+`npm run deploy` deploys by hand.
+
+### Alias domain
+
+`gc.gander.pl` redirects to the canonical domain with a Cloudflare Redirect Rule in the `gander.pl` zone:
+
+- DNS record: `AAAA gc 100::`, proxied
+- Filter: `(http.host eq "gc.gander.pl")`
+- Type: Dynamic, `concat("https://geocaching.gander.pl", http.request.uri.path)`
+- Status: 302 (temporary, for now), preserve query string
+
+## Data source
+
+Statistics are calculated from my own "My Finds" export from
+[Geocaching.com](https://www.geocaching.com/), whose
+[terms of use](https://www.geocaching.com/account/documents/termsofuse) limit exports to personal use. Only
+aggregated numbers are published here.

@@ -8,7 +8,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test scripts/*.test.ts",
+    "data:finds": "node scripts/finds.ts",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
@@ -16,6 +19,7 @@
     "starlight-theme-galaxy": "1.0.0"
   },
   "devDependencies": {
+    "fast-xml-parser": "5.12.1",
     "wrangler": "4.171.0"
   }
 }

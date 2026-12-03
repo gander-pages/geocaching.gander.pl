@@ -1,0 +1,35 @@
+---
+title: Statistics
+description: Finds per year and month, difficulty and terrain, countries, streaks and milestones.
+---
+
+import FindStats from '../../components/FindStats.astro';
+import stats from '../../data/finds.json';
+
+Calculated from my "My Finds" export from geocaching.com, as of {new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(stats.exported))}. [Full profile on Project-GC](https://project-gc.com/ProfileStats/gander.pl).
+
+<FindStats view="summary" />
+
+## Finds by year and month
+
+<FindStats view="months" />
+
+## Difficulty and terrain
+
+<FindStats view="dt" />
+
+## Countries and regions
+
+<FindStats view="places" />
+
+## Streaks
+
+<FindStats view="streaks" />
+
+## Milestones
+
+<FindStats view="milestones" />
+
+:::note
+Adventure Lab finds are not part of the export, and dates follow geocaching.com log dates, so numbers can differ from other tools.
+:::

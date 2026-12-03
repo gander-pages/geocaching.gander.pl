@@ -1,10 +1,21 @@
 ---
 title: Gander Geocaching
-description: Placeholder page.
+description: Geocaching statistics and adventures of gander.pl.
 template: splash
 hero:
-  tagline: Under construction.
+  tagline: My geocaching adventures. I play as gander.pl.
+  image:
+    file: ../../assets/gander-duck.png
+    alt: Gander duck
   actions:
+    - text: Statistics
+      link: /stats
+      icon: right-arrow
     - text: gander.pl
       link: https://gander.pl
+      variant: minimal
 ---
+
+import FindStats from '../../components/FindStats.astro';
+
+<FindStats view="summary" />
