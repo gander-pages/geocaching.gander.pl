@@ -18,6 +18,7 @@ export default defineConfig({
         { label: 'Statistics', translations: { pl: 'Statystyki' }, link: '/stats' },
         { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
       ],
+      customCss: ['./src/styles/custom.css'],
       routeMiddleware: './src/routeData.ts',
       plugins: [starlightThemeGalaxy()],
       defaultLocale: 'root',

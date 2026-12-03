@@ -1,0 +1,7 @@
+/* Menu 40% narrower than Starlight's 18.75rem. --sl-sidebar-width is left alone because the
+   table of contents uses it too. On small screens the menu stays full width. */
+@media (min-width: 50rem) {
+  /* [lang] only raises specificity above the Starlight rule that sets the same variable. */
+  :root[lang][data-has-sidebar] { --sl-content-inline-start: 11.25rem; }
+  :root[data-has-sidebar] .sidebar-pane { width: 11.25rem; }
+}
