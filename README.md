@@ -6,7 +6,7 @@ by Cloudflare Workers. English at `/`, Polish at `/pl`.
 
 ## Run and build
 
-Needs Node 24 (see `.nvmrc`).
+Needs Node 26 (see `.nvmrc`).
 
 ```sh
 npm ci
