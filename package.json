@@ -1,0 +1,21 @@
+{
+  "name": "geocaching.gander.pl",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14",
+    "starlight-theme-galaxy": "1.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

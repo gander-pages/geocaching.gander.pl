@@ -1,0 +1,11 @@
+.idea/
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+
+# Raw exports reveal locations: never commit them
+/data/raw/
+*.gpx
+*.zip
