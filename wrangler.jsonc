@@ -2,8 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "geocaching-gander-pl",
   "compatibility_date": "2026-11-01",
+  // The Worker only adds the analytics tracker to HTML pages.
+  "main": "worker/index.js",
+  // Keeps variables set in the Cloudflare dashboard when they are removed from this file.
+  "keep_vars": true,
+  "vars": { "MEDAMA_SRC": "https://medama.gander.tools/script.js" },
+  // Without this, `wrangler dev` poses as the production host and would load the tracker locally.
+  "dev": { "host": "localhost" },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Hashed files, the search index and the favicon never need the Worker.
+    "run_worker_first": ["/*", "!/_astro/*", "!/pagefind/*", "!/favicon.ico"],
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
