@@ -12,6 +12,7 @@ Needs Node 26 (see `.nvmrc`).
 npm ci
 npm run dev        # development server
 npm test           # data conversion tests
+npm run check      # type check (TypeScript 6: astro check does not support 7 yet)
 npm run build      # static site in dist/
 npx wrangler dev   # serve the build the way Cloudflare does
 ```
