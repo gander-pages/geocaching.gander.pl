@@ -1,0 +1,85 @@
+---
+// Starlight's footer plus the analytics markup, because the footer is on every page.
+// The tracker itself is added by the Worker (worker/index.js).
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const { id, locale, lang } = Astro.locals.starlightRoute;
+// Strip the locale prefix so that /pl and /pl/... map to the same sections as their English pages.
+const slug = locale && (id === locale || id.startsWith(`${locale}/`)) ? id.slice(locale.length + 1) : id;
+const section = slug === '' ? 'home' : slug.includes('/') ? slug.split('/')[0] : 'root';
+---
+
+<Default />
+
+<span hidden data-m:load={`section=${section};lang=${lang}`}></span>
+<span id="click-beacon" hidden data-m:click=""></span>
+
+<script>
+  // The tracker only binds `data-m:click` elements present when it loads, and reads the attribute of the
+  // exact element clicked. Hence one hidden element for it and one delegated listener that fills it in.
+  const beacon = document.getElementById('click-beacon')!;
+
+  // `;` and `=` separate properties in the tracker's format.
+  const clean = (value: string) => value.replace(/[;=\s]+/g, ' ').trim();
+
+  function send(properties: string) {
+    beacon.setAttribute('data-m:click', properties);
+    // Does not bubble: Starlight closes the search dialog on any outside click.
+    beacon.dispatchEvent(new MouseEvent('click'));
+  }
+
+  const track = (action: string, target: string) => send(`action=${action};target=${clean(target)}`);
+
+  // Query strings are dropped: they can hold search terms or tokens.
+  function address({ href }: HTMLAnchorElement) {
+    const url = new URL(href, location.href);
+    if (url.origin === location.origin) return url.pathname + url.hash;
+    return url.protocol.startsWith('http') ? url.origin + url.pathname : url.protocol;
+  }
+
+  function buttonName(button: HTMLElement) {
+    if (button.matches('[data-open-modal]')) return 'search-open';
+    if (button.matches('[data-close-modal]')) return 'search-close';
+    if (button.matches('.sl-menu-button')) return 'menu';
+    return button.getAttribute('aria-label') || button.title || button.textContent || 'unnamed';
+  }
+
+  function onClick(event: MouseEvent) {
+    // Left and middle button only.
+    if (event.button > 1 || !(event.target instanceof Element)) return;
+    const element = event.target.closest<HTMLElement>('a[href], button, summary');
+    if (!element) return;
+
+    if (element.dataset.track) send(element.dataset.track);
+    else if (element instanceof HTMLAnchorElement) {
+      if (element.matches('[rel~="me"]')) track('social', (element.textContent ?? '').toLowerCase());
+      else track('link', address(element));
+    }
+    // A middle click does nothing on buttons.
+    else if (event.type === 'auxclick') return;
+    else if (element.tagName === 'SUMMARY') {
+      // The group has not toggled yet.
+      const state = element.closest('details')?.open ? 'close' : 'open';
+      // The mobile table of contents shows the current heading, so it gets a stable name.
+      const name = element.id.startsWith('starlight__on-this-page') ? 'toc' : clean(element.textContent ?? '');
+      send(`action=group;target=${name};state=${state}`);
+    } else if (element.closest('theme-toggle')) {
+      // The theme has not switched yet.
+      track('theme', document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    } else track('button', buttonName(element));
+  }
+
+  // Capture phase, so that components stopping propagation are still counted.
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+  document.addEventListener(
+    'change',
+    ({ target }) => {
+      if (target instanceof HTMLSelectElement && target.closest('starlight-lang-select')) {
+        // Option values are page paths.
+        track('language', /^\/pl(\/|$)/.test(target.value) ? 'pl' : 'en');
+      }
+    },
+    true,
+  );
+</script>

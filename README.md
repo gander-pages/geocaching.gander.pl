@@ -48,6 +48,19 @@ A push to `main` deploys to <https://geocaching.gander.pl>; other branches get a
 - Type: Dynamic, `concat("https://geocaching.gander.pl", http.request.uri.path)`
 - Status: 302 (temporary, for now), preserve query string
 
+## Analytics
+
+[Medama](https://oss.medama.io/), self-hosted at `medama.gander.tools`.
+
+- `MEDAMA_SRC` (`vars` in `wrangler.jsonc`) is the tracker script URL. It is a runtime variable: the build does
+  not see it. Without it no tracker is added.
+- `keep_vars: true` lets the value be removed from `wrangler.jsonc` and kept in the Cloudflare dashboard.
+- The Worker (`worker/index.js`) adds the script on `geocaching.gander.pl` only, never on Previews or locally.
+- Tracked: page views with `section` and `lang`; clicks on links and buttons, opening and closing of groups,
+  theme and language switches, social links (`src/components/Footer.astro`). Query strings, search terms and
+  form values are not sent with click events.
+- Enable **Click Events** and **Page View Events** in the tracker settings of the Medama dashboard.
+
 ## Data source
 
 Statistics are calculated from my own "My Finds" export from
