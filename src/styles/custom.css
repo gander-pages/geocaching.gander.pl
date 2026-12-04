@@ -9,6 +9,10 @@
 /* Sidebar links shown as children of the link above them (see astro.config.mjs). */
 .sidebar-content a.sidebar-child { margin-inline-start: 1rem; }
 
+/* Archived caches in the cache list: struck through and red, links included. */
+.sl-markdown-content table del,
+.sl-markdown-content table del a { color: var(--sl-color-red); }
+
 /* The geocaching nick in the home page tagline. */
 .hero .nick { color: var(--sl-color-text-accent); font-weight: 700; white-space: nowrap; }
 
