@@ -1,0 +1,101 @@
+---
+title: Troll
+description: Multi-cache w Parku Skaryszewskim, którym trochę trollowałem szukających.
+---
+
+import { Image } from 'astro:assets';
+import { Badge } from '@astrojs/starlight/components';
+import map from '../../../../assets/troll-map.png';
+
+Nie będę ukrywał: <span class="troll">Troll</span> to trochę ja. Tym Trollem trochę trollowałem ludzi.
+
+Troll ([GC50ZFH](https://coord.info/GC50ZFH)) był multi-cache w Parku Skaryszewskim na warszawskiej Pradze. Etapy były rozrzucone po parku
+i po Kamionkowskich Błoniach Elekcyjnych, a finał czekał w miejscu, którego nikt by się nie
+spodziewał. Skrytka wystartowała 24 kwietnia 2014 i zebrała ponad sto wpisów.
+
+<figure class="log-photo">
+  <Image src={map} alt="Fragment mapy Parku Skaryszewskiego przy ulicy Grochowskiej, ze stawami i alejkami. Na mapie są cztery znaczniki skrytek." />
+  <figcaption>Park Skaryszewski i znaczniki na mapie.</figcaption>
+</figure>
+
+## Wyzwanie
+
+Opis skrytki od początku do końca był ten sam:
+
+> Paskudny Troll schował się gdzieś, ale wokoło zostawił wskazówki gdzie szukać go. To trudna sprawa,
+> która wystawi Cię na próbę wytrwałości i spostrzegawczości. Nieraz odniesiesz wrażenie że błądzisz
+> bez celu, lub mylisz się. Nie straszne to? To ruszaj do boju!
+
+Na początku Troll był znacznie bardziej złośliwy. Punktów było siedem, od A do G, i jawny był tylko
+punkt A. Na każdym punkcie trzeba było coś policzyć albo odczytać, a z zebranych liczb wyliczało się
+współrzędne następnego: B z A, C z A i B, i tak dalej aż do finału. Jedna pomyłka w rachunkach albo
+w liczeniu oznaczała długi spacer w zupełnie złe miejsce.
+
+Tak wyglądał sposób wyliczania kolejnych punktów:
+
+```text
+A – do znalezienia w punkcie startu
+B – ze wzoru f(A), podstawianego do współrzędnych
+C – ze wzoru f(A, B), podstawianego do współrzędnych
+D – ze wzoru f(A, B, C), podstawianego do współrzędnych
+...
+G – ze wzoru f(A, B, C, D, E, F), podstawianego do współrzędnych, a potem finał
+```
+
+Szukający poświęcali na to po kilka dni. Pierwotnego Trolla znalazła tylko garstka osób.
+
+## Co pisali szukający
+
+Wpisy w logbooku czytałem z mieszanką dumy i poczucia winy. Marudzenia było sporo, a ja zbierałem je
+jak trofea:
+
+- Jedna osoba liczyła na miły popołudniowy spacer po parku, a dostała ganianie z jednego końca na drugi,
+  kilka razy prawie tymi samymi ścieżkami. Podsumowała, że jeśli taki był złośliwy zamiar Trolla, to się
+  udało. Udało się.
+- Ktoś inny celowo odczekał z wpisem, żeby ochłonąć i nie użyć słów uważanych za niestosowne. Na koniec
+  przyznał, że na dłuższy czas ma dosyć tego parku.
+- Na miejscu nie zawsze było jasne, co policzyć. Czy gałąź jest obcięta na pewno na tej wysokości? A co,
+  jeśli obetną jeszcze kilka? Czy trójkątów jest tyle, czy o cztery mniej? Przy każdej literze bywały
+  co najmniej trzy możliwości, więc rachunków było mnóstwo.
+- Ekipa na rowerach potrzebowała ponad czterech godzin i była zbyt zmęczona, żeby w ogóle docenić okolicę.
+- Komuś w trakcie padła bateria w GPS-ie, więc kolejny punkt szukał na pamięć, a finał liczył już w domu.
+  Narzekał przy tym, że w tak dużej liczbie cyfr łatwo się pomylić.
+- Po takim maratonie finał zasługiwał na większy pojemnik. Ten zarzut przyjmuję bez dyskusji.
+
+Mój ulubiony wpis kończył się tak: „A kartkę z obliczeniami chyba oprawię w ramkę i zostawię na
+pamiątkę”.
+
+## Reorganizacja
+
+Pod naporem lamentu podziękowałem za uwagi i obiecałem zmienić kolejność punktów oraz dać większy
+pojemnik. W czerwcu 2014 wyłączyłem skrytkę z opisem „reorganizacja etapów, by poszukiwanie było mniej
+irytujące” i mocno uprościłem wymagania, żeby więcej osób mogło się cieszyć Trollem.
+
+W sierpniu Troll wrócił z czterema etapami. Zamiast układać je w idealnej kolejności, po prostu ujawniłem
+wszystkie, żeby każdy mógł sam wybrać trasę. Kilka dni później przeniosłem też finał w nowe miejsce, nie
+zmieniając zagadek: nowe współrzędne wynikały z tych samych danych. Nie obyło się bez sprzeciwów, że
+udomawiam Trolla, ale to gra dla przyjemności, a uproszczony Troll i tak był dość wymagający.
+
+Pierwsze wpisy po zmianie były zupełnie inne. Spacer zajmował około godziny, bez pośpiechu, a jedna z
+ekip uznała Trolla za jedno z najbardziej urokliwych multi w Warszawie. Ta sama ekipa zgadywała, że nazwa
+wzięła się stąd, że kesz trollował keszerów, każąc im biegać tam i z powrotem. Nie zaprzeczam.
+
+---
+
+Na koniec ciekawostka. Pierwotnie planowałem ułożyć punkty mniej więcej w kształt pentagramu.
+Zarzuciłem jednak ten pomysł, trochę z braku miejsc nadających się na ukrycie, a trochę dlatego, że
+wiele osób ma uprzedzenia do znaków magicznych (np. nie odróżniają pentagramu białego od czarnego<sup><a href="https://pl.wikipedia.org/wiki/Pentagram#Symbolika" target="_blank" rel="noopener">[1]</a></sup>). Wystarczyło, że szukający latali tam i z powrotem przez cały park. To było
+wystarczająco piekielne.
+
+Druga ciekawostka: w końcu strollowano też mnie. Jednym z punktów był pomnik żołnierzy radzieckich na
+osi głównej alei parku, na którym była ukryta jedna z liczb. W październiku 2018 roku Zarząd Zieleni
+m.st. Warszawy rozebrał go na podstawie ustawy o zakazie propagowania komunizmu<sup><a href="https://dziennikustaw.gov.pl/DU/2017/1389" target="_blank" rel="noopener">[2]</a></sup>. Troll stracił jedną ze
+składowych.
+
+---
+
+W nadchodzącym roku reaktywuję Trolla. Nie obiecuję, że będzie łagodniejszy.
+
+W zanadrzu mam też inny projekt. Planowałem go założyć na swoje 40. urodziny, ale trochę się odwlekło.
+Ma to być zagadka, wieloetapowy troll, który raczej długo poczeka na <Badge text="FTF" variant="tip" />. Omówiłem pomysł z [ru.beus](https://www.geocaching.com/p/?guid=ce37c293-eddc-4311-a99a-bd2a6052bf9a)em,
+który stwierdził, że jest przekombinowany. Czyli idealny **MEGA TROLL**.

@@ -6,6 +6,18 @@
   :root[data-has-sidebar] .sidebar-pane { width: 11.25rem; }
 }
 
+/* Sidebar links shown as children of the link above them (see astro.config.mjs). */
+.sidebar-content a.sidebar-child { margin-inline-start: 1rem; }
+
+/* Archived caches in the cache list: struck through and red, links included. */
+.sl-markdown-content table del,
+.sl-markdown-content table del a { color: var(--sl-color-red); }
+
+/* Tighter table cells on phones, so the four-column cache list fits without scrolling. */
+@media (width < 50rem) {
+  .sl-markdown-content table :is(th, td) { padding-inline: 0.4rem; }
+}
+
 /* The geocaching nick in the home page tagline. */
 .hero .nick { color: var(--sl-color-text-accent); font-weight: 700; white-space: nowrap; }
 
@@ -17,6 +29,9 @@
   padding: 0.05em 0.35em;
   border-radius: 0.3em;
 }
+
+/* Photos and maps narrower than the column are centred above their captions. */
+.log-photo img { display: block; margin-inline: auto; }
 
 /* Caption under the first logbook photo. */
 .log-photo figcaption {
