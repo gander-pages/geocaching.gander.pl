@@ -77,11 +77,14 @@ const themes = [
 </script>
 
 <style>
-	@layer starlight.core {
-		:global(.mobile-preferences > .social-icons) {
-			flex-basis: 100%;
-		}
+	/* Social icons, theme switch and language flag share one row in the mobile menu.
+	   Unlayered, so it wins over Starlight's `flex-wrap: wrap` without a specificity hack. */
+	:global(.mobile-preferences) {
+		flex-wrap: nowrap;
+		align-items: center;
+	}
 
+	@layer starlight.core {
 		theme-switch {
 			align-self: center;
 			gap: 2px;

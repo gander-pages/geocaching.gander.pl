@@ -27,3 +27,9 @@
   color: var(--sl-color-gray-2);
   text-align: center;
 }
+
+/* The theme plugin shows the theme switch in the mobile header too. With the language flag
+   next to it, it crowds out the site title, and both switches are in the mobile menu anyway. */
+@media (width < 50rem) {
+  :root .header .right-group { display: none; }
+}
