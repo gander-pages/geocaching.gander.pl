@@ -3,10 +3,15 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeGalaxy from 'starlight-theme-galaxy';
 import { copyFileSync } from 'node:fs';
+import { externalInlineScripts } from './src/integrations/external-inline-scripts.mjs';
 
 export default defineConfig({
   site: 'https://geocaching.gander.pl',
   trailingSlash: 'never',
+  vite: {
+    // Never inline small hoisted scripts into the HTML; they become /_astro/*.js files instead.
+    build: { assetsInlineLimit: 0 },
+  },
   integrations: [
     starlight({
       title: 'Geocaching',
@@ -28,6 +33,8 @@ export default defineConfig({
         pl: { label: 'Polski', lang: 'pl' },
       },
     }),
+    // Moves the remaining inline scripts into files. Before polish-404, so the copy is rewritten too.
+    externalInlineScripts(),
     // Cloudflare serves the nearest 404.html, so the Polish page needs that file name under /pl/.
     {
       name: 'polish-404',
