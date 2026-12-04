@@ -13,6 +13,11 @@
 .sl-markdown-content table del,
 .sl-markdown-content table del a { color: var(--sl-color-red); }
 
+/* Tighter table cells on phones, so the four-column cache list fits without scrolling. */
+@media (width < 50rem) {
+  .sl-markdown-content table :is(th, td) { padding-inline: 0.4rem; }
+}
+
 /* The geocaching nick in the home page tagline. */
 .hero .nick { color: var(--sl-color-text-accent); font-weight: 700; white-space: nowrap; }
 
