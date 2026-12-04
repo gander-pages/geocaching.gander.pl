@@ -67,25 +67,12 @@ const section = slug === '' ? 'home' : slug.includes('/') ? slug.split('/')[0] :
       // The mobile table of contents shows the current heading, so it gets a stable name.
       const name = element.id.startsWith('starlight__on-this-page') ? 'toc' : clean(element.textContent ?? '');
       send(`action=group;target=${name};state=${state}`);
-    } else if (element.closest('theme-toggle')) {
-      // The theme has not switched yet.
-      track('theme', document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
     } else track('button', buttonName(element));
   }
 
   // Capture phase, so that components stopping propagation are still counted.
   document.addEventListener('click', onClick, true);
   document.addEventListener('auxclick', onClick, true);
-  document.addEventListener(
-    'change',
-    ({ target }) => {
-      if (target instanceof HTMLSelectElement && target.closest('starlight-lang-select')) {
-        // Option values are page paths.
-        track('language', /^\/pl(\/|$)/.test(target.value) ? 'pl' : 'en');
-      }
-    },
-    true,
-  );
 </script>
 
 <style>

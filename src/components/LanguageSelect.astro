@@ -1,0 +1,79 @@
+---
+import config from 'virtual:starlight/user-config';
+
+// One button for the two languages: two stacked flags, the current one in front and the
+// other one behind it, shifted down and right. It opens the current page in the other
+// language, where the flags have swapped places.
+const currentLocale = Astro.locals.starlightRoute.locale ?? 'root';
+const localePrefix = /^\/pl(?=\/|$)/;
+const basePath = Astro.url.pathname.replace(localePrefix, '') || '/';
+
+function hrefFor(code: string): string {
+	if (code === 'root') return basePath;
+	return basePath === '/' ? `/${code}` : `/${code}${basePath}`;
+}
+
+const [code, locale] = Object.entries(config.locales ?? {}).find(([code]) => code !== currentLocale) ?? [];
+const lang = locale?.lang ?? code;
+// Back to front: the other language, then the current one.
+const flags = [
+	{ pl: currentLocale === 'root', x: 9, y: 7 },
+	{ pl: currentLocale === 'pl', x: 0, y: 0 },
+];
+---
+
+{
+	config.isMultilingual && code && (
+		<nav class="lang-switch sl-flex" aria-label={Astro.locals.t('languageSelect.accessibleLabel')}>
+			<a
+				href={hrefFor(code)}
+				hreflang={lang}
+				lang={lang}
+				title={locale?.label}
+				data-track={`action=language;target=${lang}`}
+			>
+				<svg viewBox="-0.5 -0.5 34 24" width="30" height="21" aria-hidden="true">
+					{
+						flags.map(({ pl, x, y }) => (
+							<g transform={`translate(${x} ${y})`}>
+								<path fill="#fff" d="M0 0H24V16H0Z" />
+								{pl ? (
+									<path fill="#dc143c" d="M0 8H24V16H0Z" />
+								) : (
+									<svg width="24" height="16" viewBox="0 0 24 16">
+										{/* Union Jack; the nested svg clips the ends of the diagonals. */}
+										<path fill="#012169" d="M0 0H24V16H0Z" />
+										<path stroke="#fff" stroke-width="3.2" d="M0 0L24 16M24 0L0 16" />
+										<path stroke="#c8102e" stroke-width="1.2" d="M0 0L24 16M24 0L0 16" />
+										<path stroke="#fff" stroke-width="5.4" d="M12 0V16M0 8H24" />
+										<path stroke="#c8102e" stroke-width="3.2" d="M12 0V16M0 8H24" />
+									</svg>
+								)}
+								<path fill="none" stroke="#888" d="M0 0H24V16H0Z" />
+							</g>
+						))
+					}
+				</svg>
+				<span class="sr-only">{locale?.label}</span>
+			</a>
+		</nav>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		.lang-switch {
+			align-items: center;
+		}
+
+		a {
+			display: flex;
+			padding: 0.25rem;
+			border-radius: 0.375rem;
+		}
+
+		a:hover {
+			background-color: var(--sl-color-gray-6);
+		}
+	}
+</style>

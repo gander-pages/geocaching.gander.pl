@@ -1,0 +1,126 @@
+---
+// Replaces Starlight's <select> with a segmented control: sun, moon and "Auto".
+// Same localStorage key and values as Starlight, so ThemeProvider keeps working.
+import { Icon } from '@astrojs/starlight/components';
+
+// No icon says "follow the system" as clearly as the word does.
+const themes = [
+	{ value: 'light', icon: 'sun' },
+	{ value: 'dark', icon: 'moon' },
+	{ value: 'auto', icon: undefined },
+] as const;
+---
+
+<theme-switch class="sl-flex" role="group" aria-label={Astro.locals.t('themeSelect.accessibleLabel')}>
+	{
+		themes.map(({ value, icon }) => (
+			<button
+				type="button"
+				value={value}
+				title={Astro.locals.t(`themeSelect.${value}`)}
+				aria-pressed="false"
+				data-track={`action=theme;target=${value}`}
+			>
+				{icon ? <Icon name={icon} /> : <span aria-hidden="true">Auto</span>}
+				<span class="sr-only">{Astro.locals.t(`themeSelect.${value}`)}</span>
+			</button>
+		))
+	}
+</theme-switch>
+
+<script>
+	const storageKey = 'starlight-theme';
+	const system = matchMedia('(prefers-color-scheme: light)');
+
+	// Starlight stores 'auto' as an empty string. Storage can throw when site data is blocked.
+	function load(): string {
+		try {
+			return localStorage.getItem(storageKey) || 'auto';
+		} catch {
+			return 'auto';
+		}
+	}
+
+	function apply(theme: string) {
+		document.documentElement.dataset.theme = theme === 'auto' ? (system.matches ? 'light' : 'dark') : theme;
+		// The header and the mobile menu each have a switch.
+		for (const button of document.querySelectorAll<HTMLButtonElement>('theme-switch button')) {
+			button.setAttribute('aria-pressed', String(button.value === theme));
+		}
+	}
+
+	let current = load();
+
+	function choose(theme: string) {
+		current = theme;
+		try {
+			localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+		} catch {
+			// The choice then lasts for this page only.
+		}
+		apply(theme);
+	}
+
+	system.addEventListener('change', () => apply(current));
+
+	customElements.define(
+		'theme-switch',
+		class extends HTMLElement {
+			connectedCallback() {
+				for (const button of this.querySelectorAll('button')) {
+					button.addEventListener('click', () => choose(button.value));
+				}
+				apply(current);
+			}
+		},
+	);
+</script>
+
+<style>
+	@layer starlight.core {
+		:global(.mobile-preferences > .social-icons) {
+			flex-basis: 100%;
+		}
+
+		theme-switch {
+			align-self: center;
+			gap: 2px;
+			padding: 2px;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 999px;
+		}
+
+		button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 1.625rem;
+			height: 1.625rem;
+			padding: 0 0.3rem;
+			border: 0;
+			border-radius: 999px;
+			background: none;
+			color: var(--sl-color-gray-3);
+			font-size: var(--sl-text-xs);
+			font-weight: 600;
+			line-height: 1;
+			cursor: pointer;
+			transition:
+				color 0.15s,
+				background-color 0.15s;
+		}
+
+		button :global(svg) {
+			font-size: 1rem;
+		}
+
+		button:hover {
+			color: var(--sl-color-white);
+		}
+
+		button[aria-pressed='true'] {
+			background-color: var(--sl-color-text-accent);
+			color: var(--sl-color-black);
+		}
+	}
+</style>
