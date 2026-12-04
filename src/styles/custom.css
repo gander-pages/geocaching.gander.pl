@@ -17,3 +17,13 @@
   padding: 0.05em 0.35em;
   border-radius: 0.3em;
 }
+
+/* Caption under the first logbook photo. */
+.log-photo figcaption {
+  margin-top: 0.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  text-align: center;
+}
