@@ -24,7 +24,11 @@ export default defineConfig({
         { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
       ],
       customCss: ['./src/styles/custom.css'],
-      components: { Footer: './src/components/Footer.astro' },
+      components: {
+        Footer: './src/components/Footer.astro',
+        LanguageSelect: './src/components/LanguageSelect.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
       routeMiddleware: './src/routeData.ts',
       plugins: [starlightThemeGalaxy()],
       defaultLocale: 'root',
