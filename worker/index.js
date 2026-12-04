@@ -1,4 +1,5 @@
-// Static assets with one addition: the analytics tracker in the <head> of HTML pages.
+// Static assets with two additions to HTML pages: the analytics tracker in the <head> and
+// external links that open in a new tab.
 
 // The tracker has no domain filter, so Previews and other hosts do not get it at all.
 const OWN_HOSTS = new Set(['geocaching.gander.pl']);
@@ -8,13 +9,37 @@ export default {
     const response = await env.ASSETS.fetch(request);
     const { hostname } = new URL(request.url);
 
-    if (!env.MEDAMA_SRC || !OWN_HOSTS.has(hostname)) return response;
     if (!response.headers.get('Content-Type')?.includes('text/html')) return response;
 
-    return new HTMLRewriter()
-      .on('head', {
+    const rewriter = new HTMLRewriter();
+
+    if (env.MEDAMA_SRC && OWN_HOSTS.has(hostname)) {
+      rewriter.on('head', {
         element: (head) => head.append(`<script defer src="${env.MEDAMA_SRC}"></script>`, { html: true }),
-      })
-      .transform(response);
+      });
+    }
+
+    return rewriter.on('a[href^="http://"], a[href^="https://"]', new ExternalLinkHandler()).transform(response);
   },
 };
+
+// Opens every external link in a new tab: Markdown content, raw HTML,
+// components and Starlight's own UI. It runs on each HTML response, so it
+// needs no build step and covers new pages automatically. Absolute links back
+// to this site are left alone, an existing target attribute wins, and
+// noopener is added to any rel value already present (such as rel="me").
+class ExternalLinkHandler {
+  element(element) {
+    if (element.hasAttribute('target')) return;
+    try {
+      if (OWN_HOSTS.has(new URL(element.getAttribute('href')).hostname)) return;
+    } catch {
+      return;
+    }
+    element.setAttribute('target', '_blank');
+    const rel = element.getAttribute('rel')?.trim() ?? '';
+    if (!rel.split(/\s+/).includes('noopener')) {
+      element.setAttribute('rel', rel ? `${rel} noopener` : 'noopener');
+    }
+  }
+}
