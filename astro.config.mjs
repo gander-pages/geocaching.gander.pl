@@ -22,6 +22,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Statistics', translations: { pl: 'Statystyki' }, link: '/stats' },
         { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
+        { label: 'My caches', translations: { pl: 'Moje skrytki' }, link: '/my-caches' },
       ],
       customCss: ['./src/styles/custom.css'],
       components: {

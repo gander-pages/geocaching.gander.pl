@@ -18,6 +18,9 @@
   border-radius: 0.3em;
 }
 
+/* Photos and maps narrower than the column are centred above their captions. */
+.log-photo img { display: block; margin-inline: auto; }
+
 /* Caption under the first logbook photo. */
 .log-photo figcaption {
   margin-top: 0.5rem;
