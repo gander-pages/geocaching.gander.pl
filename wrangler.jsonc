@@ -17,7 +17,7 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "geocaching.gander.pl", "custom_domain": true }],
+  "routes": [{ "pattern": "geocaching.gander.pl", "custom_domain": true, "previews_enabled": true }],
   // No production workers.dev copy of the site; branch Previews still get workers.dev URLs.
   "workers_dev": false,
   "preview_urls": true,
