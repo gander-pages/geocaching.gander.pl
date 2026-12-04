@@ -7,9 +7,12 @@ import { Image } from 'astro:assets';
 import photo from '../../../assets/first-log.jpg';
 import Sign from '../../../assets/gander-sign.svg';
 
-Moja pierwsza znaleziona skrzynka: 23 sierpnia 2012. To logbook z moim wpisem: nick, data i znak obok.
+Moja pierwsza znaleziona skrytka: **23 sierpnia 2012**.
 
-<Image src={photo} alt="Dłoń rozwijająca papierowy pasek logbooka. Ostatni wpis to GANDER.PL, 23/08/12, z małym odręcznym znakiem. Wyżej widać wpisy innych osób." />
+<figure class="log-photo">
+  <Image src={photo} alt="Dłoń rozwijająca papierowy pasek logbooka. Ostatni wpis to GANDER.PL, 23/08/12, z małym odręcznym znakiem. Wyżej widać wpisy innych osób." />
+  <figcaption>To logbook z moim wpisem: nick, data i znak obok.</figcaption>
+</figure>
 
 ## Tamten dzień
 
