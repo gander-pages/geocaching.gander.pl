@@ -22,7 +22,9 @@ export default defineConfig({
       sidebar: [
         { label: 'Statistics', translations: { pl: 'Statystyki' }, link: '/stats' },
         { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
-        { label: 'My caches', translations: { pl: 'Moje skrytki' }, link: '/my-caches' },
+        { label: 'My caches', translations: { pl: 'Moje skrytki' }, link: '/caches' },
+        // A plain link styled as a child of "My caches", which stays a page rather than a group.
+        { label: 'Troll', link: '/caches/troll', attrs: { class: 'sidebar-child' } },
       ],
       customCss: ['./src/styles/custom.css'],
       components: {
