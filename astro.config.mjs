@@ -26,6 +26,7 @@ export default defineConfig({
         // A plain link styled as a child of "My caches", which stays a page rather than a group.
         { label: 'Troll', link: '/caches/troll', attrs: { class: 'sidebar-child' } },
       ],
+      tableOfContents: false,
       customCss: ['./src/styles/custom.css'],
       components: {
         Footer: './src/components/Footer.astro',
