@@ -27,6 +27,8 @@ export default defineConfig({
         { label: 'My caches', translations: { pl: 'Moje skrytki' }, link: '/caches' },
         // A plain link styled as a child of "My caches", which stays a page rather than a group.
         { label: 'Troll', link: '/caches/troll', attrs: { class: 'sidebar-child' } },
+        { label: 'Leśny Dworek', link: '/caches/lesny-dworek', attrs: { class: 'sidebar-child' } },
+        { label: 'Różan', link: '/caches/rozan', attrs: { class: 'sidebar-child' } },
         { label: 'Rules', translations: { pl: 'Zasady' }, link: '/thoughts' },
         { label: 'Attributes', translations: { pl: 'Atrybuty' }, link: '/attributes' },
       ],
