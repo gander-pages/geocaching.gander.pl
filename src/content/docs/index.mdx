@@ -1,26 +1,19 @@
 ---
 title: Gander Geocaching
 description: Geocaching statistics and adventures of gander.pl.
-template: splash
-hero:
-  tagline: 'My geocaching adventures. I search as <strong class="nick">gander.pl</strong>.'
-  image:
-    file: ../../assets/gander-duck.png
-    alt: Gander duck
-  actions:
-    - text: Statistics
-      link: /stats
-      icon: right-arrow
-    - text: gander.pl
-      link: https://gander.pl
-      variant: minimal
+next: false
 ---
 
 import FindStats from '../../components/FindStats.astro';
 
-I am the author of the <span class="troll">Troll</span> cache, which used to be hidden in Skaryszewski Park (<em>whoever spent a few days
-finding it knows which one I mean</em>). In the coming year the <span class="troll">Troll</span> will probably live in the park again...
+Geocaching is an outdoor treasure hunt: someone hides a container with a logbook and publishes its
+coordinates, and others track it down with a GPS or a phone and sign the log. More at
+[geocaching.com](https://www.geocaching.com/).
 
-I am also working on a challenge that may turn out to be too hard. We'll see. 😈
+## My statistics
 
 <FindStats view="summary" />
+
+### Milestones
+
+<FindStats view="milestones" />

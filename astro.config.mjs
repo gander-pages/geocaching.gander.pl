@@ -8,6 +8,8 @@ import { externalInlineScripts } from './src/integrations/external-inline-script
 export default defineConfig({
   site: 'https://geocaching.gander.pl',
   trailingSlash: 'never',
+  // The statistics page was folded into the home page.
+  redirects: { '/stats': '/', '/pl/stats': '/pl' },
   vite: {
     // Never inline small hoisted scripts into the HTML; they become /_astro/*.js files instead.
     build: { assetsInlineLimit: 0 },
@@ -20,7 +22,7 @@ export default defineConfig({
       favicon: '/favicon.ico',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/gander' }],
       sidebar: [
-        { label: 'Statistics', translations: { pl: 'Statystyki' }, link: '/stats' },
+        { label: 'My Geocaching', translations: { pl: 'Mój geocaching' }, link: '/' },
         { label: 'My first log', translations: { pl: 'Mój pierwszy wpis' }, link: '/first-log' },
         { label: 'My caches', translations: { pl: 'Moje skrytki' }, link: '/caches' },
         // A plain link styled as a child of "My caches", which stays a page rather than a group.
@@ -32,7 +34,6 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
         LanguageSelect: './src/components/LanguageSelect.astro',
       },
-      routeMiddleware: './src/routeData.ts',
       plugins: [
         starlightThemeGalaxy(),
         // Own theme switch, set after the theme so that it replaces the theme's one without a warning.

@@ -18,10 +18,11 @@
   .sl-markdown-content table :is(th, td) { padding-inline: 0.4rem; }
 }
 
-/* The geocaching nick in the home page tagline. */
-.hero .nick { color: var(--sl-color-text-accent); font-weight: 700; white-space: nowrap; }
+/* The home pages start with the figures: the title is hidden visually but kept for screen readers. */
+.content-panel:has(+ .content-panel .figures) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.content-panel:has(.figures) { border-top: 0; }
 
-/* The Troll cache name on the home pages. Both gradient ends keep white text readable. */
+/* The Troll cache name. Both gradient ends keep white text readable. */
 .troll {
   background: linear-gradient(90deg, #1d4ed8, #7c3aed);
   color: #fff;

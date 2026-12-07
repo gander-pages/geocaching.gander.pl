@@ -1,26 +1,19 @@
 ---
 title: Gander Geocaching
 description: Statystyki i przygody geocachingowe gander.pl.
-template: splash
-hero:
-  tagline: 'Moje przygody z geocachingiem. Szukam jako <strong class="nick">gander.pl</strong>.'
-  image:
-    file: ../../../assets/gander-duck.png
-    alt: Kaczka Gandera
-  actions:
-    - text: Statystyki
-      link: /pl/stats
-      icon: right-arrow
-    - text: gander.pl
-      link: https://gander.pl/pl
-      variant: minimal
+next: false
 ---
 
 import FindStats from '../../../components/FindStats.astro';
 
-Jestem autorem skrytki <span class="troll">Troll</span>, która była ukryta w Parku Skaryszewskim (<em>ten, kto poświęcił kilka dni na
-znalezienie go, ten wie, o którego chodzi</em>). W nadchodzącym roku <span class="troll">Troll</span> prawdopodobnie znów zamieszka w parku...
+Geocaching to terenowa gra w szukanie skarbów: ktoś ukrywa pojemnik z dziennikiem, publikuje jego
+współrzędne, a inni szukają go z GPS-em lub telefonem i wpisują się do środka. Więcej na
+[geocaching.com](https://www.geocaching.com/).
 
-Ponadto pracuję nad wyzwaniem, które może być za trudne. Zobaczymy. 😈
+## Moje statystyki
 
 <FindStats view="summary" />
+
+### Kamienie milowe
+
+<FindStats view="milestones" />
