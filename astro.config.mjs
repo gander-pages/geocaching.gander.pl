@@ -30,10 +30,21 @@ export default defineConfig({
       components: {
         Footer: './src/components/Footer.astro',
         LanguageSelect: './src/components/LanguageSelect.astro',
-        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       routeMiddleware: './src/routeData.ts',
-      plugins: [starlightThemeGalaxy()],
+      plugins: [
+        starlightThemeGalaxy(),
+        // Own theme switch, set after the theme so that it replaces the theme's one without a warning.
+        {
+          name: 'own-theme-select',
+          hooks: {
+            'config:setup': ({ config, updateConfig }) =>
+              updateConfig({
+                components: { ...config.components, ThemeSelect: './src/components/ThemeSelect.astro' },
+              }),
+          },
+        },
+      ],
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
