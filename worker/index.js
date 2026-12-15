@@ -2,6 +2,9 @@
 // external links that open in a new tab.
 
 // The tracker has no domain filter, so Previews and other hosts do not get it at all.
+const RECORDER_TAG =
+  '<script defer src="https://mws03-53341.wykr.es/recorder.js" data-website-id="79cd7e05-b077-4a8b-bd94-411a688de8fa"></script>';
+
 const OWN_HOSTS = new Set(['geocaching.gander.pl']);
 
 export default {
@@ -16,6 +19,13 @@ export default {
     if (env.MEDAMA_SRC && OWN_HOSTS.has(hostname)) {
       rewriter.on('head', {
         element: (head) => head.append(`<script defer src="${env.MEDAMA_SRC}"></script>`, { html: true }),
+      });
+    }
+
+    // The session recorder is added on the production hostname only, like the tracker above.
+    if (OWN_HOSTS.has(hostname)) {
+      rewriter.on('head', {
+        element: (head) => head.append(RECORDER_TAG, { html: true }),
       });
     }
 
