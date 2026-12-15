@@ -15,14 +15,14 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.2",
-    "astro": "7.5.0",
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.1",
     "starlight-theme-galaxy": "1.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "fast-xml-parser": "5.12.1",
     "typescript": "6.0.3",
-    "wrangler": "4.173.0"
+    "wrangler": "4.173.1"
   }
 }
