@@ -79,11 +79,17 @@ const section = slug === '' ? 'home' : slug.includes('/') ? slug.split('/')[0] :
   /* Layout as on gander.pl; the colors follow the theme. */
   @layer starlight.core {
     :global(:root) {
-      /* Two lines on the narrowest phones, one line everywhere else. */
-      --privacy-notice-height: 2.625rem;
+      /* Three lines on the narrowest phones, two lines up to wide desktops, one line beyond. */
+      --privacy-notice-height: 3.625rem;
     }
 
     @media (min-width: 22.5rem) {
+      :global(:root) {
+        --privacy-notice-height: 2.625rem;
+      }
+    }
+
+    @media (min-width: 72rem) {
       :global(:root) {
         --privacy-notice-height: 1.625rem;
       }
