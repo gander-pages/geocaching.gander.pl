@@ -11,9 +11,9 @@
     "preview": "astro preview",
     "test": "node --test scripts/*.test.ts",
     "data:finds": "node scripts/finds.ts",
-    "deploy": "npm run build && cf-wrangler build && cf deploy --prebuilt",
-    "check": "astro check",
-    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt"
+    "deploy:prod": "npm run build && cf-wrangler build && cf deploy --prebuilt",
+    "deploy:preview": "npm run build && CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",
