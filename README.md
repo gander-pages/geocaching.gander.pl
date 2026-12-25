@@ -33,12 +33,12 @@ Cloudflare Workers Builds is connected to this repository:
 
 | Setting | Value |
 |---|---|
-| Build command | empty (the deploy scripts build) |
+| Build command | `npm run build:shallow` |
 | Deploy command (`main`) | `npm run deploy:prod` |
 | Preview command (other branches) | `npm run deploy:preview` |
 
 A push to `main` deploys to <https://geocaching.gander.pl>; other branches get a Preview.
-`npm run deploy:prod` deploys by hand.
+`npm run build && npm run deploy:prod` deploys by hand.
 
 ### Alias domain
 

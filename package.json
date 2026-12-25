@@ -12,8 +12,8 @@
     "preview": "astro preview",
     "test": "node --test scripts/*.test.ts",
     "data:finds": "node scripts/finds.ts",
-    "deploy:prod": "npm run build:shallow && cf-wrangler build && cf deploy --prebuilt",
-    "deploy:preview": "npm run build:shallow && CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt",
+    "deploy:prod": "cf-wrangler build && cf deploy --prebuilt",
+    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt",
     "check": "astro check"
   },
   "dependencies": {
