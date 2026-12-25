@@ -8,10 +8,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:shallow": "if [ \"$(git rev-parse --is-shallow-repository)\" = \"true\" ]; then git fetch --unshallow; fi && npm run build",
     "preview": "astro preview",
     "test": "node --test scripts/*.test.ts",
     "data:finds": "node scripts/finds.ts",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy:prod": "cf-wrangler build && cf deploy --prebuilt",
+    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt",
     "check": "astro check"
   },
   "dependencies": {
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "cf": "1.3.0",
     "fast-xml-parser": "5.12.1",
     "typescript": "6.0.3",
     "wrangler": "4.176.2"

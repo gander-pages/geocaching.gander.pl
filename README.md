@@ -14,7 +14,7 @@ npm run dev        # development server
 npm test           # data conversion tests
 npm run check      # type check (TypeScript 6: astro check does not support 7 yet)
 npm run build      # static site in dist/
-npx wrangler dev   # serve the build the way Cloudflare does
+npx cf-wrangler build && npx cf-wrangler dev   # serve the build the way Cloudflare does
 ```
 
 ## Refresh data
@@ -33,12 +33,12 @@ Cloudflare Workers Builds is connected to this repository:
 
 | Setting | Value |
 |---|---|
-| Build command | `npm run build` |
-| Deploy command (`main`) | `npx wrangler deploy` |
-| Preview command (other branches) | `npx wrangler preview` |
+| Build command | `npm run build:shallow` |
+| Deploy command (`main`) | `npm run deploy:prod` |
+| Preview command (other branches) | `npm run deploy:preview` |
 
 A push to `main` deploys to <https://geocaching.gander.pl>; other branches get a Preview.
-`npm run deploy` deploys by hand.
+`npm run build && npm run deploy:prod` deploys by hand.
 
 ### Alias domain
 
@@ -53,9 +53,10 @@ A push to `main` deploys to <https://geocaching.gander.pl>; other branches get a
 
 [Medama](https://oss.medama.io/), self-hosted at `medama.gander.tools`.
 
-- `MEDAMA_SRC` (`vars` in `wrangler.jsonc`) is the tracker script URL. It is a runtime variable: the build does
+- `MEDAMA_SRC` (`env` in `cloudflare.config.ts`) is the tracker script URL. It is a runtime variable: the build does
   not see it. Without it no tracker is added.
-- `keep_vars: true` lets the value be removed from `wrangler.jsonc` and kept in the Cloudflare dashboard.
+- A deploy deletes plain-text dashboard variables (there is no `keep_vars`). Keep a value that is not in
+  `cloudflare.config.ts` as a secret.
 - The Worker (`worker/index.js`) adds the script on `geocaching.gander.pl` only, never on Previews or locally.
 - Tracked: page views with `section` and `lang`; clicks on links and buttons, opening and closing of groups,
   theme and language switches, social links (`src/components/Footer.astro`). Query strings, search terms and
