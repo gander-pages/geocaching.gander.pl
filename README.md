@@ -14,7 +14,7 @@ npm run dev        # development server
 npm test           # data conversion tests
 npm run check      # type check (TypeScript 6: astro check does not support 7 yet)
 npm run build      # static site in dist/
-npx cf-wrangler build && npx cf-wrangler dev   # serve the build the way Cloudflare does
+npx vite build && npx vite preview         # serve the build the way Cloudflare does
 ```
 
 ## Refresh data
