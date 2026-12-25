@@ -12,8 +12,8 @@
     "preview": "astro preview",
     "test": "node --test scripts/*.test.ts",
     "data:finds": "node scripts/finds.ts",
-    "deploy:prod": "cf-wrangler build && cf deploy --prebuilt",
-    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt",
+    "deploy:prod": "vite build && cf deploy --prebuilt",
+    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true vite build && cf previews deploy --prebuilt",
     "check": "astro check"
   },
   "dependencies": {
@@ -23,9 +23,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@cloudflare/vite-plugin": "2.2.3",
     "cf": "1.4.0",
     "fast-xml-parser": "5.12.1",
     "typescript": "6.0.3",
-    "wrangler": "4.177.0"
+    "vite": "8.4.4"
   }
 }
