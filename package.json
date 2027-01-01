@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "starlight-theme-galaxy": "1.0.0"
   },
   "devDependencies": {
